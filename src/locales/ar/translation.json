@@ -1,0 +1,15 @@
+{
+  "cairo": "القاهرة",
+  "min": "الصغري",
+  "max": "الكبري",
+  "clear sky": "سماء صافية",
+  "few clouds": "غيوم قليلة",
+  "scattered clouds": "غيوم متفرقة",
+  "cloud": "غيوم",
+  "broken clouds": "غيوم متقطعة",
+  "rain": "أمطار",
+  "shower rain": "أمطار متوسطة",
+  "thunderstorm": "عاصفة رعدية",
+  "snow": "ثلوج",
+  "mist": "ضباب"
+}
