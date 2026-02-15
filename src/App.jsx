@@ -12,12 +12,10 @@ import Button from "@mui/material/Button";
 import CircularProgress from "@mui/material/CircularProgress";
 
 // EXTERNAL LIBRARIES
-
 import { useTranslation } from "react-i18next";
 
 // Redux Import
 import { useSelector, useDispatch } from "react-redux";
-// import { changeResult } from "./weatherApiSlice";
 import { featchWeather } from "./weatherApiSlice";
 
 const theme = createTheme({
@@ -33,52 +31,19 @@ function App() {
   const isLoading = useSelector((state) => {
     return state.weather.isLoading;
   });
-
-  // const result = useSelector((state) => {
-  //   console.log("the State Is", state);
-  //   return state.result;
-  // });
-
   const temp = useSelector((state) => {
-    // console.log(state.weather.weather);
     return state.weather.weather;
   });
   const { t, i18n } = useTranslation();
-  // const [temp, setTep] = useState({
-  //   number: null,
-  //   min: null,
-  //   max: null,
-  //   description: "",
-  //   icon: null,
-  // });
-  // Event Handlers
-  // const [local, setLocal] = useState("ar");
 
   function handleLanguageClick() {
     const newLang = i18n.language === "ar" ? "en" : "ar";
     i18n.changeLanguage(newLang);
   }
 
-  // useEffect(() => {
-  //   i18n.changeLanguage("ar");
-  //   console.log("هلا");
-  // }, []);
-
   useEffect(() => {
-    // trying redux
-    // dispatch(changeResult);
     dispatch(featchWeather());
-    // featchWeather()
-    // console.log("EFFECT RUN → Component Mounted");
-    // const controller = new AbortController();
-    // // Make a request for a user with a given ID
-
-    // return () => {
-    //   console.log("CLEANUP → Component will Unmount or StrictMode re-run");
-    //   controller.abort();
-    //   console.log("Component Unmounted");
-    // };
-  },[]);
+  }, []);
   return (
     <>
       <div>
